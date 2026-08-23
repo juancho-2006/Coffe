@@ -1,8 +1,10 @@
 import Decimal from 'decimal.js';
 
+export type DecimalInput = string | Decimal;
+
 export type InventoryBalance = {
-  onHand: Decimal.Value;
-  reserved: Decimal.Value;
+  onHand: DecimalInput;
+  reserved: DecimalInput;
 };
 
 export type InventoryState = {
@@ -16,7 +18,7 @@ export class InventoryPolicy {
     return state.onHand.minus(state.reserved);
   }
 
-  static reserve(balance: InventoryBalance, quantity: Decimal.Value): InventoryState {
+  static reserve(balance: InventoryBalance, quantity: DecimalInput): InventoryState {
     const state = this.normalize(balance);
     const requested = this.positiveQuantity(quantity);
 
@@ -30,7 +32,7 @@ export class InventoryPolicy {
     };
   }
 
-  static release(balance: InventoryBalance, quantity: Decimal.Value): InventoryState {
+  static release(balance: InventoryBalance, quantity: DecimalInput): InventoryState {
     const state = this.normalize(balance);
     const released = this.positiveQuantity(quantity);
 
@@ -44,7 +46,7 @@ export class InventoryPolicy {
     };
   }
 
-  static deliver(balance: InventoryBalance, quantity: Decimal.Value): InventoryState {
+  static deliver(balance: InventoryBalance, quantity: DecimalInput): InventoryState {
     const state = this.normalize(balance);
     const delivered = this.positiveQuantity(quantity);
 
@@ -63,8 +65,8 @@ export class InventoryPolicy {
   }
 
   private static normalize(balance: InventoryBalance): InventoryState {
-    const onHand = new Decimal(balance.onHand);
-    const reserved = new Decimal(balance.reserved);
+    const onHand = this.finiteDecimal(balance.onHand, 'On-hand stock');
+    const reserved = this.finiteDecimal(balance.reserved, 'Reserved stock');
 
     if (onHand.isNegative() || reserved.isNegative()) {
       throw new Error('Inventory quantities cannot be negative');
@@ -77,13 +79,23 @@ export class InventoryPolicy {
     return { onHand, reserved };
   }
 
-  private static positiveQuantity(quantity: Decimal.Value): Decimal {
-    const value = new Decimal(quantity);
+  private static positiveQuantity(quantity: DecimalInput): Decimal {
+    const value = this.finiteDecimal(quantity, 'Inventory quantity');
 
     if (value.lessThanOrEqualTo(0)) {
       throw new Error('Inventory quantity must be greater than zero');
     }
 
     return value;
+  }
+
+  private static finiteDecimal(value: DecimalInput, label: string): Decimal {
+    const decimal = new Decimal(value);
+
+    if (!decimal.isFinite()) {
+      throw new Error(`${label} must be finite`);
+    }
+
+    return decimal;
   }
 }

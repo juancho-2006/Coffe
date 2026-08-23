@@ -68,3 +68,11 @@ Al confirmar una entrega:
 - Se registra el costo de transporte.
 
 Si la entrega falla, la reserva se mantiene cuando se planifica un nuevo intento. El pedido no se considera entregado.
+
+La reserva no se elimina fisicamente. Cambia a un estado historico:
+
+- `ACTIVE`: unidades apartadas.
+- `RELEASED`: unidades devueltas a disponibilidad por cancelacion o edicion.
+- `CONSUMED`: unidades convertidas en salida fisica por una entrega.
+
+Cada transicion genera un movimiento de inventario auditable.

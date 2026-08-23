@@ -6,7 +6,7 @@ function App() {
       <p className="description">
         El nucleo para gestionar pequenos negocios empieza con Cafe Mi Terron.
       </p>
-      <p className="status">Analisis completado. Implementacion inicial en preparacion.</p>
+      <p className="status">Esqueleto inicial listo. La primera regla de inventario ya tiene tests.</p>
     </main>
   );
 }

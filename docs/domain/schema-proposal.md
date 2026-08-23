@@ -108,7 +108,9 @@ Registro inmutable de entradas, salidas, reservas, liberaciones, producciones y 
 
 Cantidad de un lote apartada para una linea de pedido.
 
-Una reserva debe poder liberarse sin borrar el movimiento historico.
+Estados iniciales: `ACTIVE`, `RELEASED` y `CONSUMED`.
+
+Una reserva debe cambiar de estado sin borrar el movimiento historico.
 
 ## Produccion
 
@@ -149,6 +151,22 @@ Registro transversal de acciones importantes y del actor que las realizo.
 - Las relaciones entre entidades validan el mismo tenant.
 - Los indices unicos incluyen `tenantId` cuando el dato es propio de una empresa.
 - Las consultas de inventario, pedidos, clientes y reportes siempre filtran por tenant.
+
+## Crosswalk de nombres
+
+| Concepto de producto | Nombre de codigo |
+|---|---|
+| Empresa | `Tenant` |
+| Usuario | `User` |
+| Membresia | `Membership` |
+| Configuracion de empresa | `TenantSettings` |
+| Item de catalogo | `CatalogItem` |
+| Presentacion | `CatalogVariant` |
+| Cliente | `Customer` |
+| Pedido | `Order` |
+| Detalle de pedido | `OrderLine` |
+| Resena del cliente | `OrderFeedback` |
+| Produccion | `ProductionBatch` |
 
 ## Reglas de eliminacion
 

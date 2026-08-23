@@ -6,7 +6,7 @@ Coffe se validara inicialmente con **Cafe Mi Terron**, una finca y productora de
 
 ## Estado
 
-El proyecto se encuentra en la etapa de analisis y diseno del producto. Todavia no se ha iniciado la implementacion del frontend ni del backend.
+El proyecto tiene un esqueleto inicial de frontend y backend, documentacion del dominio y una primera politica de inventario probada. Todavia no hay persistencia ni funcionalidades comerciales completas.
 
 ## Alcance inicial
 
@@ -31,9 +31,9 @@ El MVP debe permitir:
 - Base de datos: MySQL.
 - ORM: Prisma.
 - Entorno local: Docker Compose.
-- Testing: Jest y Playwright.
+- Testing: Jest; Playwright se agregara con el primer flujo E2E.
 - Documentacion API: OpenAPI/Swagger.
-- CI/CD: GitHub Actions.
+- CI: GitHub Actions. El despliegue se definira mas adelante.
 
 ## Principios
 
@@ -55,3 +55,23 @@ El MVP debe permitir:
 - [ADR-0002: Multi-tenancy](docs/decisions/0002-multi-tenancy.md)
 - [ADR-0003: Reservas de inventario](docs/decisions/0003-inventory-reservation.md)
 - [ADR-0004: Costos y ganancias](docs/decisions/0004-costs-and-profit.md)
+
+## Inicio rapido
+
+```text
+npm ci
+npm run typecheck
+npm test
+npm run build
+```
+
+Para ejecutar las aplicaciones:
+
+```text
+npm run dev:api
+npm run dev:web
+```
+
+La API queda disponible en `http://localhost:3000/api/v1/health` y Swagger en `http://localhost:3000/docs` durante desarrollo.
+
+El archivo Compose prepara solamente MySQL. Prisma y las migraciones se agregaran cuando Docker este disponible y se cierre el modelo de persistencia.

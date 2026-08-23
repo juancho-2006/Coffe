@@ -20,12 +20,13 @@ El inventario distinguira:
 Stock disponible = Stock fisico - Stock reservado
 ```
 
-La reserva se crea al confirmar un pedido con stock suficiente. La salida fisica ocurre al confirmar la entrega.
+La reserva se crea al confirmar un pedido con stock suficiente. La salida fisica ocurre al confirmar la entrega. La reserva se conserva como registro y cambia de estado a `RELEASED` o `CONSUMED`.
 
 ## Consecuencias
 
 - Cancelar libera la reserva.
 - Editar un pedido libera y vuelve a crear la reserva.
 - Una entrega fallida puede conservar la reserva.
+- Una entrega confirmada consume la reserva sin borrarla.
 - Los movimientos de inventario deben ser auditables.
 - Las operaciones deben ejecutarse dentro de transacciones.
