@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Prisma generated files
+apps/api/prisma/generated/
+
+# Local IDE files
+.idea/
+.vscode/

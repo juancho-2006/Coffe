@@ -1,0 +1,60 @@
+:root {
+  color: #243028;
+  background: #f4f0e8;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.shell {
+  display: grid;
+  min-height: 100vh;
+  place-content: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  background: radial-gradient(circle at top right, #d9e2cc, transparent 35%), #f4f0e8;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #63725e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 10ch;
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 400;
+  letter-spacing: -0.08em;
+  line-height: 0.85;
+}
+
+.description,
+.status {
+  max-width: 34rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.description {
+  font-size: 1.2rem;
+}
+
+.status {
+  color: #63725e;
+  font-size: 0.95rem;
+}
